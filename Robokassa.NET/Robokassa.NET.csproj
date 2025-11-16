@@ -10,6 +10,8 @@
         <PackageIcon>icon.png</PackageIcon>
         <PackageIconUrl>images\icon.png</PackageIconUrl>
         <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <LangVersion>default</LangVersion>
+        <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>
