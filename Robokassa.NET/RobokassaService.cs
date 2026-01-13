@@ -85,7 +85,7 @@ namespace Robokassa.NET
         {
             var str = string.Join(
                 ":",
-                new List<string>
+                new List<string?>
                 {
                     options.ShopName,
                     stringsFromRequest.AmountStr,

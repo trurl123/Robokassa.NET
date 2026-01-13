@@ -5,19 +5,12 @@ using Robokassa.NET.Exceptions;
 
 namespace Robokassa.NET
 {
-    public class RobokassaCallbackValidator : IRobokassaPaymentValidator
+    public class RobokassaCallbackValidator(RobokassaOptions options) : IRobokassaPaymentValidator
     {
-        private readonly RobokassaOptions options;
-
-        public RobokassaCallbackValidator(RobokassaOptions options)
-        {
-            this.options = options;
-        }
-
         public void CheckResult(
-            string sumString,
+            string? sumString,
             int invId,
-            string signatureValue,
+            string? signatureValue,
             bool fromBrowser,
             bool isTest,
             params KeyValuePair<string, string>[] shpParams)
@@ -42,7 +35,7 @@ namespace Robokassa.NET
 
             var srcMd5Hash = Md5HashService.GenerateMd5Hash(srcBase);
 
-            if (!signatureValue.ToLower().Equals(srcMd5Hash))
+            if (!(signatureValue ?? "").ToLower().Equals(srcMd5Hash))
                 throw new InvalidSignatureException(signatureValue, srcMd5Hash);
         }
     }

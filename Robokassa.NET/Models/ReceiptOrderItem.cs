@@ -12,11 +12,11 @@ namespace Robokassa.NET.Models
         [JsonProperty("quantity")] public int Quantity { get; }
 
         [JsonProperty("sum")] public decimal Sum { get; }
-        [JsonProperty("nomenclatureCode")] public string NomenclatureCode { get; }
+        [JsonProperty("nomenclatureCode")] public string? NomenclatureCode { get; }
 
-        [JsonProperty("payment_method")] public string PaymentMethod { get; }
+        [JsonProperty("payment_method")] public string? PaymentMethod { get; }
 
-        [JsonProperty("payment_object")] public string PaymentObject { get; }
+        [JsonProperty("payment_object")] public string? PaymentObject { get; }
 
         [JsonProperty("tax")] public string Tax { get; }
 
@@ -38,7 +38,7 @@ namespace Robokassa.NET.Models
             Tax tax,
             PaymentMethod? paymentMethod,
             PaymentObject? paymentObject,
-            string nomenclatureCode = null)
+            string? nomenclatureCode = null)
         {
             Quantity = quantity;
             Sum = sum;

@@ -7,13 +7,13 @@ namespace Robokassa.NET.Models
         /// </summary>
         ///
         
-        public string OutSum { get; set; }
+        public string? OutSum { get; set; }
 
         /// <summary> 
         /// Входящий баланс: сумма оплаты + комиссия 
         /// </summary> 
         
-        public string IncSum { get; set; }
+        public string? IncSum { get; set; }
 
         public decimal OutSumDec
         {
@@ -68,8 +68,8 @@ namespace Robokassa.NET.Models
         }
 
          public int InvId { get; set; }
-         public string SignatureValue { get; set; }
-         public string IncCurrLabel { get; set; }
-         public string EMail { get; set; }
+         public string? SignatureValue { get; set; }
+         public string? IncCurrLabel { get; set; }
+         public string? EMail { get; set; }
     }
 }
